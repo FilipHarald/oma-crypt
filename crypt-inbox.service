@@ -1,0 +1,19 @@
+[Unit]
+Description=Inbox (crypt) mail service: keeps mail synced without the window open
+Documentation=https://github.com/anomalyco/crypt/blob/main/docs/api.md
+# Needs the session bus for the keyring that holds the IMAP password.
+After=dbus.socket
+ConditionPathExists=%h/.local/bin/inbox
+
+[Service]
+# The Inbox window connects to this service instead of starting its own.
+ExecStart=%h/.local/bin/inbox --serve
+# Exit 75/76 means another program holds the profile (inboxctl, or a service
+# the window started): wait and try again.
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=15
+Nice=10
+
+[Install]
+WantedBy=default.target

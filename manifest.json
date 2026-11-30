@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "filipharald.oma-crypt",
+  "name": "Unread mail (Inbox)",
+  "version": "0.1.0",
+  "author": "FilipHarald",
+  "license": "MIT",
+  "description": "Theme-aware unread email count from crypt's Inbox service",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Widget.qml"
+  },
+  "barWidget": {
+    "displayName": "Unread mail (Inbox)",
+    "description": "Unread email count from crypt's Inbox",
+    "category": "Apps",
+    "defaultSection": "right",
+    "allowMultiple": false
+  }
+}
