@@ -67,11 +67,10 @@ def main():
     if len(body) > ANSWER_LIMIT:
         raise RuntimeError("answer too large")
     directory = json.loads(body)["answer"]["Directory"]
-    # While an account's first pass runs, `inbox` counts only what has been
-    # downloaded so far; `provider_inbox` is the server's own figure.
-    unread = count_of(directory.get("provider_inbox"))
-    if unread is None:
-        unread = count_of(directory.get("inbox"))
+    # Inbox's own count, as the app shows it: it follows marking read at once.
+    # (`provider_inbox` is the server's figure from the start of a first sync,
+    # a snapshot that ignores everything done since, so it is not used.)
+    unread = count_of(directory.get("inbox"))
     if unread is None:
         raise RuntimeError("no inbox count")
     syncing = any(

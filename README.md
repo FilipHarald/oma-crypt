@@ -22,8 +22,9 @@ isn't `http://127.0.0.1:<port>`, and sends `{"command":"Directory"}` to
 server is contacted. Only a bounded `{"count", "capped", "syncing"}` result
 reaches the shell.
 
-While an account's first sync runs, the server's own figure
-(`provider_inbox`) is used instead of the partly downloaded local one.
+The count is Inbox's own, the one the app shows, so marking mail read updates
+it at once. While an account's first sync is still downloading older mail, an
+unread message the app hasn't downloaded yet isn't counted.
 
 The plugin does not store anything, and it does not read credentials other
 than the service's local bearer secret.
