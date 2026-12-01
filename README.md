@@ -5,7 +5,7 @@ A small Omarchy bar widget that shows the unread count of the unified Inbox in
 
 The badge uses the active theme's muted color at zero and its urgent color when
 mail is unread, and shows `99+` above 99. It refreshes every 30 seconds.
-Clicking it opens Inbox on Search for `is:unread` and refreshes the count. When Inbox's
+Clicking it opens or focuses Inbox and refreshes the count. When Inbox's
 background service isn't running, the widget dims and its tooltip says so.
 
 The icon and badge are drawn a little larger than a stock bar icon, so the
@@ -33,11 +33,8 @@ than the service's local bearer secret.
 
 - Inbox installed at `~/.local/bin/inbox` (built from source, as a release
   build).
-- `~/.local/bin/crypt-launch` for click-to-open: a script that focuses or
-  starts Inbox and passes it the link `inbox://search?q=is%3Aunread` (its first
-  argument). Without it, clicking only refreshes.
-- Opening Search from a link needs an `inbox://search?q=…` link handler, which
-  upstream Inbox doesn't have yet. Without it, Inbox just opens or comes forward.
+- `~/.local/bin/crypt-launch` for click-to-open: any script that focuses or
+  starts Inbox. Without it, clicking only refreshes.
 - Optional: keep the service running without the window, so the count stays
   current after login:
 

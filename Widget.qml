@@ -21,7 +21,6 @@ BarWidget {
   readonly property int badgeOverlap: Math.round(iconPx * 0.35)
   readonly property int contentSize: glyphs.width + Style.space(10)
   readonly property string launcher: Quickshell.env("HOME") + "/.local/bin/crypt-launch"
-  readonly property string unreadLink: "inbox://search?q=is%3Aunread"
 
   property int unreadCount: 0
   property bool capped: false
@@ -178,9 +177,9 @@ BarWidget {
            + (root.syncing ? " (syncing)" : ""))
         : "Unread email count unavailable"
 
-    // Click: open (or focus) Inbox on Search for "is:unread", and refresh the count.
+    // Click: open (or focus) Inbox, and refresh the count.
     onPressed: {
-      Util.execArgv([root.launcher, root.unreadLink])
+      Util.execArgv([root.launcher])
       root.refresh()
     }
   }
